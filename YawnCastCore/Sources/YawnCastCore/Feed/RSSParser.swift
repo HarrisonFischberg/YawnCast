@@ -176,7 +176,10 @@ enum RSSDuration {
             guard let value = Double(part.trimmingCharacters(in: .whitespaces)), value >= 0, value.isFinite else { return nil }
             total = total * 60 + value
         }
-        return total > 0 ? total : nil
+        // Combining finite fields can still overflow. Treat durations that
+        // cannot be displayed as whole seconds as missing metadata.
+        guard total > 0, Int(exactly: total.rounded()) != nil else { return nil }
+        return total
     }
 }
 

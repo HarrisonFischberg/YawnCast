@@ -63,7 +63,7 @@ struct RSSParserTests {
         #expect(RSSDuration.parse(raw) == expected)
     }
 
-    @Test("Bad durations are unknown", arguments: ["", "0", "abc", "1:2:3:4", "-5", "1:-2"])
+    @Test("Bad durations are unknown", arguments: ["", "0", "abc", "1:2:3:4", "-5", "1:-2", "1e308:00", "1e25", "9223372036854775808"])
     func badDurations(raw: String) {
         #expect(RSSDuration.parse(raw) == nil)
     }
@@ -303,7 +303,21 @@ struct PlaybackMathTests {
         #expect(SeekMath.remaining(position: 30, duration: nil) == nil)
     }
 
+    @Test func durationCarriesRoundedMinutesIntoHours() {
+        #expect(TimeFormat.duration(3569) == "59 min")
+        #expect(TimeFormat.duration(3570) == "1 hr")
+        #expect(TimeFormat.duration(7170) == "2 hr")
+    }
+
+    @Test func unrepresentablePlaybackTimesUseZero() {
+        for seconds in [Double.infinity, .nan, .greatestFiniteMagnitude] {
+            #expect(TimeFormat.clock(seconds) == "0:00")
+            #expect(TimeFormat.duration(seconds) == "0 sec")
+        }
+    }
+
     @Test func formatting() {
+        #expect(TimeFormat.clock(2_147_483_648 * 3600) == "2147483648:00:00")
         #expect(TimeFormat.clock(723) == "12:03")
         #expect(TimeFormat.clock(3723) == "1:02:03")
         #expect(TimeFormat.remaining(722.2) == "-12:03")

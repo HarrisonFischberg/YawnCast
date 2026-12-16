@@ -38,9 +38,9 @@ public enum SeekMath {
 public enum TimeFormat {
     /// `12:03`, `1:02:03`.
     public static func clock(_ seconds: TimeInterval) -> String {
-        let s = Int((seconds.isFinite ? max(0, seconds) : 0).rounded(.down))
+        let s = Int(exactly: max(0, seconds).rounded(.down)) ?? 0
         let h = s / 3600, m = (s % 3600) / 60, sec = s % 60
-        return h > 0 ? String(format: "%d:%02d:%02d", h, m, sec) : String(format: "%d:%02d", m, sec)
+        return h > 0 ? String(format: "%lld:%02d:%02d", Int64(h), m, sec) : String(format: "%d:%02d", m, sec)
     }
 
     /// `-12:03`.
@@ -50,9 +50,10 @@ public enum TimeFormat {
 
     /// `1 hr 5 min`, `42 min`, `45 sec`.
     public static func duration(_ seconds: TimeInterval) -> String {
-        let s = Int(max(0, seconds).rounded())
+        let s = Int(exactly: max(0, seconds).rounded()) ?? 0
         if s < 60 { return "\(s) sec" }
-        let h = s / 3600, m = (s % 3600 + 30) / 60
+        let minutes = s / 60 + (s % 60 >= 30 ? 1 : 0)
+        let h = minutes / 60, m = minutes % 60
         if h == 0 { return "\(m) min" }
         return m == 0 ? "\(h) hr" : "\(h) hr \(m) min"
     }
