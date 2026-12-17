@@ -68,8 +68,7 @@ final class PlaybackEngine: SleepControllable {
     var isActivelyPlaying: Bool { isPlaying && !isBuffering }
 
     func pauseForSleep() {
-        pause()
-        saveProgress(force: true)
+        pause() // Also forces a progress save.
     }
 
     // MARK: Transport

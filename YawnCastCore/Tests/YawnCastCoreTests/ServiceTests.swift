@@ -290,6 +290,18 @@ struct PlaybackMathTests {
     }
 
     @Test func resume() {
+        #expect(!SeekMath.isFinished(position: 0, duration: 10))
+        #expect(!SeekMath.isFinished(position: .infinity, duration: 10))
+        #expect(SeekMath.isFinished(position: 10, duration: 10))
+        for seconds in [0.1, 5.0, 8.99] {
+            let saved = PlaybackPosition(seconds: seconds, duration: 10)
+            #expect(!SeekMath.isFinished(position: seconds, duration: 10))
+            #expect(SeekMath.resumeTime(saved: saved, duration: nil) == seconds)
+        }
+        #expect(SeekMath.isFinished(position: 9, duration: 10))
+        #expect(SeekMath.resumeTime(saved: PlaybackPosition(seconds: 9, duration: 10), duration: 10) == 0)
+        #expect(!SeekMath.isFinished(position: 984, duration: 1000))
+        #expect(SeekMath.isFinished(position: 985, duration: 1000))
         #expect(SeekMath.resumeTime(saved: nil, duration: 100) == 0)
         #expect(SeekMath.resumeTime(saved: PlaybackPosition(seconds: 40, duration: 100), duration: 100) == 40)
         #expect(SeekMath.resumeTime(saved: PlaybackPosition(seconds: 90, duration: 100), duration: 100) == 0)

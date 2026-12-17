@@ -14,11 +14,11 @@ public enum SeekMath {
     }
 
     /// Where to start an episode: the saved position, or the beginning when
-    /// it was finished or within the last 15 seconds.
+    /// it was finished or inside the completion window.
     public static func resumeTime(saved: PlaybackPosition?, duration: TimeInterval?) -> TimeInterval {
         guard let saved, !saved.completed else { return 0 }
         let total = duration ?? saved.duration
-        if let total, total.isFinite, total > 0, saved.seconds >= total - 15 { return 0 }
+        if isFinished(position: saved.seconds, duration: total) { return 0 }
         return clamp(saved.seconds, duration: total)
     }
 
@@ -28,10 +28,10 @@ public enum SeekMath {
         return max(0, duration - clamp(position, duration: duration))
     }
 
-    /// Positions within the last 15 seconds count as finished.
+    /// Treat the last 15 seconds as finished, capped at 10% for shorter episodes.
     public static func isFinished(position: TimeInterval, duration: TimeInterval?) -> Bool {
         guard let duration, duration.isFinite, duration > 0 else { return false }
-        return position >= duration - 15
+        return position.isFinite && position > 0 && position >= duration - min(15, duration * 0.1)
     }
 }
 

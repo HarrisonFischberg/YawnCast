@@ -100,7 +100,10 @@ struct PlaybackEngineTests {
         let engine = await playing()
         engine.player.pause()
         interruption(.began)
+        var saves = 0
+        engine.onProgress = { _, _, _, _ in saves += 1 }
         engine.pauseForSleep()
+        #expect(saves == 1)
         interruption(.ended, options: .shouldResume)
         try? await Task.sleep(for: .milliseconds(300))
         #expect(!engine.isPlaying)
