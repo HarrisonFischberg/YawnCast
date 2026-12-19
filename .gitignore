@@ -4,10 +4,15 @@ DerivedData/
 *.xcuserstate
 xcuserdata/
 .DS_Store
-screenshots/raw/
+
 .claude/ralph-loop.local.md
 build/
 __pycache__/
 fastlane/report.xml
 fastlane/README.md
 *.p8
+
+# Local simulator captures and review evidence
+/screenshots/
+/fastlane/raw/
+/evolve/**/*.png
