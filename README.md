@@ -202,26 +202,9 @@ Replica checks:
 - **Parity:** `parity.py` scores **90.7**. All 11 must-haves are done: Lock Screen and background audio were the last two, and both were verified on a real iPhone on 2026-10-21 (device checks D2, D3 and D6). The score predates that and has not been recomputed. See [replica/parity.md](replica/parity.md).
 - **Brand sweep:** `sweep.py` finds nothing in `YawnCast/`, `YawnCastCore/` or `Config/`. Reference names appear only in internal research docs.
 
-## Screenshot archive
+## Screenshot workflow
 
-Every build's raw simulator captures live in `screenshots/`. The README uses resized copies from `docs/screenshots/`.
-
-| Folder | Contents |
-|---|---|
-| `screenshots/m2/` | Library and Now Playing in all 3 themes, Sleep on, empty state, AX5 text |
-| `screenshots/m3/` | Live run: real search, show detail, streaming |
-| `screenshots/m5/` | Show and Search in Paper and Ember; Show, Search and Library at AX5 text |
-| `screenshots/v2/` | New, Library, Explore pages; mini player on Show detail |
-| `screenshots/site/` | Website shots: Library (Midnight), Explore (Underwater), Sleep (City Scape), Themes sheet |
-| `screenshots/v14/` | Now Playing covering the bottom edge, before and after |
-| `screenshots/v10/` | Smaller always-on player; player above the keyboard while searching |
-| `screenshots/v9/` | Frame strips of the search opening and closing (50 ms apart) |
-| `screenshots/v8/` | In-place search on Library and Explore; category page loading and loaded |
-| `screenshots/v7/` | Softer Red Light; tucked player oval; taller Themes sheet |
-| `screenshots/v6/` | Underwater and Red Light on Library, Now Playing, Explore |
-| `screenshots/v5/` | The four new scenes on Library and Now Playing; Themes sheet |
-| `screenshots/v4/` | Midnight theme; Library large/small/list; Explore interests and categories; Sports page; Sleep bubble open and tucked |
-| `screenshots/v3/` | Sleep with ±5 bubble and z's (Ember, Ink, Paper fading); show page year sections |
+Keep raw simulator captures in `screenshots/` and review images in `evolve/` locally. The README uses resized copies in `docs/screenshots/`. To refresh store art, supply the six named PNGs in `fastlane/raw/` listed in [the framing script](fastlane/frame_screenshots.py), then run `python3 fastlane/frame_screenshots.py`. Keep the framed results in `fastlane/screenshots/` for release.
 
 ---
 
